@@ -57,43 +57,6 @@
   pointer-events: none;
 }
 
-/* Preloader */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 1500;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: var(--bg);
-  padding: 24px;
-}
-
-.preloader__brand {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.preloader__track {
-  width: min(220px, 60vw);
-  height: 3px;
-  border-radius: var(--radius-pill);
-  background: rgba(34, 167, 190, 0.16);
-  overflow: hidden;
-}
-
-.preloader__bar {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light));
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
 /* ==========================================================================
    FLOATING HERO TOP NAVIGATION (Dentora Style)
    ========================================================================== */
@@ -574,67 +537,6 @@ body.is-scrolled .dentora-nav__call {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-light), var(--accent));
   color: #ffffff;
-  display: grid;
-  place-items: center;
-}
-
-.hero-glass-card {
-  max-width: 260px;
-  padding: 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #ffffff;
-}
-
-.hero-glass-card__thumb {
-  position: relative;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 10px;
-}
-
-.hero-glass-card__thumb img {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
-}
-
-.hero-glass-card__play {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  font-size: 0.7rem;
-}
-
-.hero-glass-card__text {
-  font-size: 0.8rem;
-  line-height: 1.35;
-  margin-bottom: 8px;
-}
-
-.hero-glass-card__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.hero-glass-card__link {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.24);
   display: grid;
   place-items: center;
 }
@@ -1729,9 +1631,8 @@ body.is-scrolled .dentora-nav__call {
   gap: 10px;
   padding: 8px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.94);
+  background: #ffffff;
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow-card);
 }
 

@@ -5,8 +5,6 @@ import "./styles/components.css";
 import siteConfig from "./config/site.config.js";
 import { injectSeo } from "./utils/seo.js";
 
-import { renderPreloader, runPreloader } from "./components/preloader.js";
-import { renderDemoBadge } from "./components/demo-badge.js";
 import { renderNavbar, initNavbar } from "./sections/navbar.js";
 import { renderHero, initHero } from "./sections/hero.js";
 import { renderStats } from "./sections/stats.js";
@@ -48,8 +46,6 @@ function mountApp() {
 
   app.innerHTML = `
     <div class="scroll-progress" aria-hidden="true"></div>
-    ${renderPreloader(siteConfig)}
-    ${renderDemoBadge(siteConfig)}
     ${renderNavbar(siteConfig)}
     <main id="main-content">
       ${renderHero(siteConfig)}
@@ -77,7 +73,7 @@ function mountApp() {
     compareController
   });
 
-  runPreloader(() => {
+  requestAnimationFrame(() => {
     animController.playHeroIntro();
   });
 }

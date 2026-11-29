@@ -61,9 +61,13 @@ export function injectSeo(config) {
     name: clinicName,
     description: seo.description,
     url: seo.canonicalUrl,
+    image: seo.ogImage,
     telephone: phone,
     email,
     openingHours: workingHours,
+    priceRange: "₹₹",
+    medicalSpecialty: "Dentistry",
+    areaServed: city,
     address: {
       "@type": "PostalAddress",
       streetAddress: address,

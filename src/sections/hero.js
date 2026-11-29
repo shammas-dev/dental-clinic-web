@@ -4,7 +4,6 @@ export function renderHero(config) {
   const bookingUrl = getBookingUrl(config);
   const pills = config.heroServicePills || [];
   const processSteps = config.process || [];
-  const preview = config.heroPreviewCard || {};
 
   const words = (config.heroHeadline || "").trim().split(/\s+/);
   const splitIdx =
@@ -21,11 +20,12 @@ export function renderHero(config) {
       <div class="hero-frame">
         <img
           class="hero-frame__bg"
-          id="hero-slide-img"
           src="${config.images.hero}"
           alt="${config.clinicName} modern dental care"
           width="1400"
-          height="900"
+          height="788"
+          fetchpriority="high"
+          decoding="async"
         />
         <div class="hero-frame__scrim" aria-hidden="true"></div>
 
@@ -61,25 +61,6 @@ export function renderHero(config) {
                   <span>Call ${config.phone}</span>
                 </a>
               </div>
-
-              <div class="hero-glass-card" data-hero-chips>
-                <div class="hero-glass-card__thumb">
-                  <img
-                    src="${config.images.patient}"
-                    alt="Dental care preview"
-                    width="320"
-                    height="200"
-                  />
-                  <span class="hero-glass-card__play" aria-hidden="true">▶</span>
-                </div>
-                <div class="hero-glass-card__text">
-                  ${preview.text || "Restore natural healthy confident dental growth."}
-                </div>
-                <div class="hero-glass-card__meta">
-                  <span>★ ${preview.rating || "4.9"} [${preview.ratingLabel || "Rating"}]</span>
-                  <a href="#services" class="hero-glass-card__link" aria-label="Explore treatments">↗</a>
-                </div>
-              </div>
             </div>
 
             <div class="hero-frame__right" data-hero-visual>
@@ -103,11 +84,9 @@ export function renderHero(config) {
           </div>
 
           <div class="hero-frame__bottom-bar">
-            <span>Your Teeth Our Science</span>
-            <button class="hero-preview-btn" type="button" id="hero-next-preview">
-              Preview <strong id="hero-preview-idx">01</strong> / 03 &nbsp;Next →
-            </button>
-            <a href="#about">Scroll for More</a>
+            <span>${config.doctorName} • ${config.city}</span>
+            <span>${config.workingHours}</span>
+            <a href="#about">Explore Clinic ↓</a>
           </div>
         </div>
       </div>
@@ -136,28 +115,6 @@ export function renderHero(config) {
   `;
 }
 
-export function initHero(config) {
-  const imgEl = document.getElementById("hero-slide-img");
-  const idxEl = document.getElementById("hero-preview-idx");
-  const btn = document.getElementById("hero-next-preview");
-  if (!imgEl || !btn) return {};
-
-  const slides = [
-    config.images.hero,
-    config.images.patient,
-    config.images.clinic
-  ].filter(Boolean);
-
-  let current = 0;
-  btn.addEventListener("click", () => {
-    current = (current + 1) % slides.length;
-    imgEl.style.opacity = "0.35";
-    setTimeout(() => {
-      imgEl.src = slides[current];
-      imgEl.style.opacity = "";
-      if (idxEl) idxEl.textContent = `0${current + 1}`;
-    }, 180);
-  });
-
+export function initHero() {
   return {};
 }

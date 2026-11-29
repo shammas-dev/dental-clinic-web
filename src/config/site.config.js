@@ -223,23 +223,23 @@ const siteConfig = {
   // 13. IMAGES (paths relative to /public/images)
   // --------------------------------------------------------------------------
   images: {
-    hero: "/images/hero-closeup.jpg",
-    clinic: "/images/hero-clinic.jpg",
-    doctor: "/images/doctor.jpg",
-    patient: "/images/patient-chair.jpg",
-    scan: "/images/dental-scan.jpg",
-    before: "/images/before.jpg",
-    after: "/images/after.jpg"
+    hero: "/images/hero-closeup.webp",
+    clinic: "/images/hero-clinic.webp",
+    doctor: "/images/doctor.webp",
+    patient: "/images/patient-chair.webp",
+    scan: "/images/dental-scan.webp",
+    before: "/images/before.webp",
+    after: "/images/after.webp"
   },
 
   // --------------------------------------------------------------------------
   // 14. SEO & METADATA
   // --------------------------------------------------------------------------
   seo: {
-    title: "Smile Dental | Family-Friendly Modern Dentistry",
+    title: "Smile Dental | Gentle Modern Dentistry in Kasaragod",
     description:
       "Visit Dr. Anjali Nair at Smile Dental, Kasaragod for gentle checkups, painless root canals, implants, aligners, and modern preventive care.",
-    ogImage: "/images/hero-closeup.jpg",
+    ogImage: "/images/hero-closeup.webp",
     canonicalUrl: "https://smiledentalcare.example/"
   },
 
