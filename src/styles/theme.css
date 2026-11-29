@@ -1,0 +1,44 @@
+/* ==========================================================================
+   DESIGN TOKENS — High-Contrast Medical Teal & Crisp Editorial White
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f3f6f8;
+  --ink: #0b1218;
+  --ink-muted: #475569;
+  --ink-dim: #94a3b8;
+  --accent: #0b6e7d;
+  --accent-light: #0f8496;
+  --accent-dark: #074f5a;
+  --accent-tint: #dff1f4;
+  --hero-dark: #0b1320;
+  --border: rgba(11, 18, 24, 0.1);
+  --border-strong: rgba(11, 110, 125, 0.35);
+
+  /* Aliases */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-muted);
+  --color-primary: var(--accent);
+  --color-primary-dark: var(--accent-dark);
+  --color-accent: var(--accent-light);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --font-heading: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  --font-body: "DM Sans", "Plus Jakarta Sans", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px -10px rgba(11, 18, 24, 0.08);
+  --shadow-card: 0 20px 44px -16px rgba(11, 18, 24, 0.14);
+
+  --container-max: 1220px;
+  --nav-height: 76px;
+}
