@@ -1,5 +1,5 @@
 /**
- * Shared reduced-motion & low-end device detection helper.
+ * Shared reduced-motion, touch-device, intensity, and low-end device detection.
  */
 
 export function prefersReducedMotion() {
@@ -15,9 +15,16 @@ export function isLowEndDevice() {
   return cores <= 4 || memory <= 4;
 }
 
+export function isTouchDevice() {
+  return Boolean(
+    window.matchMedia && window.matchMedia("(pointer: coarse)").matches
+  );
+}
+
 export function getMotionPreferences(config = {}) {
   const anim = config.animation || {};
   const reducedMotion = prefersReducedMotion();
+  const intensity = reducedMotion ? "off" : anim.intensity || "subtle";
 
   let liteMode = false;
   if (anim.liteMode === true) {
@@ -27,15 +34,27 @@ export function getMotionPreferences(config = {}) {
   }
 
   const isMobile = window.innerWidth < 768;
-  const allowBlur = Boolean(anim.enableBlur !== false && !reducedMotion && !liteMode);
-  const maxBlur = isMobile ? 8 : 16;
+  const allowBlur = Boolean(
+    anim.enableBlur !== false &&
+      !reducedMotion &&
+      !liteMode &&
+      intensity !== "off"
+  );
+  const maxBlur = isMobile ? 8 : intensity === "full" ? 14 : 8;
 
   return {
     reducedMotion,
     liteMode,
+    intensity,
     allowBlur,
     maxBlur,
-    allowSmoothScroll: Boolean(anim.enableSmoothScroll !== false && !reducedMotion)
+    // Default Lenis smooth scroll to OFF on touch devices
+    allowSmoothScroll: Boolean(
+      anim.enableSmoothScroll !== false &&
+        !reducedMotion &&
+        !isTouchDevice() &&
+        intensity !== "off"
+    )
   };
 }
 

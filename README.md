@@ -1,8 +1,6 @@
 # Dental Clinic Reusable Git Template
 
-A reusable, config-driven, mobile-first dental clinic website template built with **Vite**, **vanilla ES modules**, **GSAP + ScrollTrigger**, **Lenis**, and **Three.js**.
-
-Create one git branch per clinic and edit **only** `src/config/site.config.js` (plus images in `public/images/`) to launch a tailored demo or production site.
+A conversion-focused, accessible, config-driven dental clinic template built with **Vite**, **vanilla ES modules**, **GSAP + ScrollTrigger**, **Lenis**, and lazy-loaded **Three.js**.
 
 ---
 
@@ -10,90 +8,56 @@ Create one git branch per clinic and edit **only** `src/config/site.config.js` (
 
 ```bash
 npm install
-npm run dev      # Start local dev server at http://localhost:5173
-npm run build    # Build production bundle into dist/
-npm run preview  # Preview the production build locally
+npm run check    # Validate site.config.js & verify all /public/images files exist
+npm run dev      # Start dev server at http://localhost:5173
+npm run build    # Runs check-config -> vite build -> post-build pre-render
+npm run preview  # Preview dist/ locally
 ```
 
 ---
 
-## 2. What to Edit Per Clinic
-
-1. **`src/config/site.config.js`** — Update clinic name, doctor details, copy, WhatsApp number, phone, email, address, Google Maps embed URL, theme colors, services, pricing, testimonials, FAQs, and SEO metadata.
-2. **`public/images/`** — Replace placeholder images with real clinic photos (hero, doctor portrait, before/after pair, and optional gallery). See `public/images/README.md` for recommended dimensions.
-
-No other source files need to be touched.
-
----
-
-## 3. Git Branching Workflow (Multi-Clinic Demos)
-
-Keep `main` as the clean, generic template. For each clinic:
+## 2. Create a New Clinic Branch (`new-clinic` script)
 
 ```bash
-git checkout main
-git pull
-git checkout -b demo/<clinic-slug>
-
-# Edit ONLY src/config/site.config.js and public/images/
-git add src/config/site.config.js public/images/
-git commit -m "feat: configure demo for <Clinic Name>"
-git push -u origin demo/<clinic-slug>
+npm run new-clinic -- --name "Bright Care Dental" --city "Kannur"
 ```
 
-When connected to Netlify with **Branch Deploys** enabled, every `demo/<clinic-slug>` branch automatically gets its own live preview URL (e.g. `https://demo-clinic-slug--your-site.netlify.app`).
+This updates `src/config/site.config.js` with the clinic name, city, and slug, and prints the exact `git checkout -b demo/<slug>` commands.
 
 ---
 
-## 4. Switching from Demo to Production
+## 3. Config Fields (`src/config/site.config.js`)
 
-In `src/config/site.config.js`:
-
-```js
-isDemo: false,
-```
-
-Setting `isDemo: false` automatically:
-- Removes the floating `DEMO` badge
-- Removes the footer demo disclaimer line
-- Switches `<meta name="robots">` from `noindex, nofollow` to `index, follow`
-- Enables full SEO indexability with JSON-LD `Dentist` schema
-
----
-
-## 5. Netlify Deploy Steps
-
-1. Push the repository to GitHub/GitLab/Bitbucket.
-2. In Netlify, click **Add new site → Import an existing project**.
-3. `netlify.toml` is already configured:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-4. (Optional) Under **Site configuration → Build & deploy → Branches**, enable **All** (or specific `demo/*`) branch deploys for instant per-clinic preview URLs.
+| Field | Purpose |
+| :--- | :--- |
+| `isDemo` | `true` shows DEMO badge + `noindex, nofollow` + `Disallow: /` in `robots.txt`. Set `false` for production. |
+| `cta` | `{ primaryLabel: "Book on WhatsApp", secondaryLabel: "Call Now" }` |
+| `offer` | `{ enabled, badgeText, title, description }` — renders hero offer badge + offer strip below stats. |
+| `trust` | `{ registrationNumber, councilName, licenseText, googleRating, googleReviewCount, googleReviewsUrl }` |
+| `ml` | `{ heroSubheadline, ctaHint }` — Malayalam secondary lines. |
+| `contact` | `{ workingHours, parkingInfo, walkInPolicy, landmark }` |
+| `map` | `{ lazyEmbed: true }` — renders a lightweight "Open in Google Maps" card until tapped. |
+| `geo` | `{ lat, lng }` — used in `Dentist` LocalBusiness JSON-LD. |
+| `analytics` | `{ plausibleDomain, gaMeasurementId }` — optional click tracking (`whatsapp_click`, `call_click`, `form_submit`). |
+| `animation` | `{ enableBlur, enableSmoothScroll, enable3D, liteMode, intensity: "full" | "subtle" | "off" }` |
 
 ---
 
-## 6. Animation System Cheat Sheet
+## 4. Build-Time Pre-Render (`scripts/prerender.js`)
 
-### Config Toggles (`src/config/site.config.js`)
+After `vite build`, `scripts/prerender.js` automatically injects into `dist/index.html`:
+- `<title>`, `<meta name="description">`, `robots`, canonical, Open Graph, and Twitter tags
+- `Dentist` LocalBusiness JSON-LD schema
+- Static hero `<h1>`, subheadline, and WhatsApp/Call links inside `#app`
+- `<noscript>` clinic fallback block
+- `dist/robots.txt` and `dist/sitemap.xml`
 
-```js
-animation: {
-  enableBlur: true,         // Toggle filter: blur() transitions
-  enableSmoothScroll: true, // Toggle Lenis smooth scroll
-  enable3D: true,           // Toggle Three.js hero tooth scene (false = static SVG/orb fallback)
-  liteMode: "auto"          // "auto" | true | false (auto disables blur & reduces particles on <=4 cores / <=4GB RAM)
-}
-```
+---
 
-### Data-Attributes (`src/animations/reveal.js` & `scroll-effects.js`)
+## 5. Per-Clinic Launch Checklist
 
-| Attribute | Values / Example | Behavior |
-| :--- | :--- | :--- |
-| `data-reveal` | `fade-up`, `fade-down`, `fade-left`, `fade-right`, `scale-in`, `blur-in`, `mask-up`, `clip-reveal`, `zoom-out` | Scroll-triggered entrance (`start: "top 85%"`, `once: true`). |
-| `data-reveal-delay` | `"0.2"` | Delay in seconds before the reveal starts. |
-| `data-reveal-duration` | `"1"` | Custom duration in seconds. |
-| `data-reveal-stagger` | `"0.08"` (or empty for default `0.1`) | Placed on a parent container; animates direct children in sequence. |
-| `data-split` | `"words"`, `"lines"`, `"chars"` | Splits heading text into masked spans and reveals with stagger + blur. |
-| `data-parallax` | `"0.2"` (positive or negative float) | Scrubbed vertical parallax speed multiplier. |
-| `data-marquee-shift` | `"-60"` or `"60"` | Subtle horizontal text shift scrubbed with scroll. |
-# dental-clinic-web
+1. Replace images in `public/images/` (including a `1200x630` OG image).
+2. Update `clinicName`, `doctorName`, `phone`, `whatsapp.number`, `address`, `geo`, `trust`, and `seo.canonicalUrl` in `src/config/site.config.js`.
+3. Replace `"Sample"` testimonials with verified `"Google"` or `"Practo"` reviews.
+4. Set `isDemo: false`.
+5. Run `npm run check && npm run build` and verify against `docs/QA-CHECKLIST.md`.

@@ -1,70 +1,54 @@
+import { getBookingUrl } from "../utils/whatsapp.js";
+
 export function renderStats(config) {
   const stats = config.stats || [];
+  const offer = config.offer || {};
+  const primaryLabel = config.cta?.primaryLabel || "Book on WhatsApp";
+
   return `
-    <section class="section" id="about" aria-label="About the clinic">
+    <section class="section" aria-label="Clinic highlights">
       <div class="container">
-        <div class="about-editorial">
-          <div class="about-editorial__left">
-            <span class="pill-tag">About Us</span>
-            <div class="about-editorial__portraits">
-              <img
-                src="${config.images.doctor}"
-                alt="${config.doctorName}"
-                width="160"
-                height="160"
-                loading="lazy"
-              />
-              <img
-                src="${config.images.patient}"
-                alt="Happy patient"
-                width="160"
-                height="160"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <div class="about-editorial__right">
-            <p class="about-editorial__statement" data-word-reveal>
-              ${config.doctorBio}
-            </p>
-          </div>
+        <div class="stats-grid" data-reveal-stagger="0.06">
+          ${stats
+            .map(
+              (stat) => `
+                <article class="stat-card" data-reveal="fade-up">
+                  <div
+                    class="stat-card__value"
+                    data-count-to="${stat.value}"
+                    data-decimals="${stat.decimals || 0}"
+                    data-suffix="${stat.suffix || ""}"
+                  >
+                    0${stat.suffix || ""}
+                  </div>
+                  <div class="stat-card__label">${stat.label}</div>
+                </article>
+              `
+            )
+            .join("")}
         </div>
 
-        <div class="kpi-split">
-          <div>
-            <p class="kpi-split__eyebrow">Thousands Trust Us for Smiles!</p>
-            <div class="kpi-split__metrics" data-reveal-stagger="0.08">
-              ${stats
-                .map(
-                  (stat) => `
-                    <div class="kpi-item" data-reveal="fade-up">
-                      <div
-                        class="kpi-item__value"
-                        data-count-to="${stat.value}"
-                        data-decimals="${stat.decimals || 0}"
-                        data-suffix="${stat.suffix || ""}"
-                      >
-                        0${stat.suffix || ""}
-                      </div>
-                      <div class="kpi-item__label">${stat.label}</div>
-                    </div>
-                  `
-                )
-                .join("")}
-            </div>
-          </div>
-
-          <div class="kpi-split__media" data-reveal="fade-up">
-            <img
-              src="${config.images.patient}"
-              alt="${config.clinicName} patient care"
-              width="720"
-              height="440"
-              loading="lazy"
-            />
-          </div>
-        </div>
+        ${
+          offer.enabled
+            ? `<div class="offer-strip" data-reveal="fade-up">
+                <div>
+                  <span class="offer-strip__badge">${offer.badgeText}</span>
+                  <h2 class="offer-strip__title">${offer.title}</h2>
+                  <p class="offer-strip__desc">${offer.description}</p>
+                </div>
+                <a
+                  class="btn btn--primary"
+                  href="${getBookingUrl(config)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="whatsapp_click"
+                  data-track-label="offer_strip"
+                >
+                  ${primaryLabel}
+                </a>
+              </div>`
+            : ""
+        }
       </div>
     </section>
   `;

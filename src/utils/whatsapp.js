@@ -1,6 +1,6 @@
 /**
  * WhatsApp link builder utilities.
- * All booking CTAs use https://wa.me/<number>?text=<URL-encoded message>.
+ * Includes service name when relevant and "(via website)" source tag.
  */
 
 function sanitizeNumber(number) {
@@ -9,13 +9,12 @@ function sanitizeNumber(number) {
 
 function interpolate(template, variables = {}) {
   return String(template || "").replace(/\{(\w+)\}/g, (_, key) =>
-    variables[key] !== undefined && variables[key] !== null ? String(variables[key]) : ""
+    variables[key] !== undefined && variables[key] !== null
+      ? String(variables[key])
+      : ""
   );
 }
 
-/**
- * Build a WhatsApp URL from a message template and placeholder values.
- */
 export function buildWhatsAppUrl(config, template, variables = {}) {
   const number = sanitizeNumber(config?.whatsapp?.number);
   const text = interpolate(template, {
@@ -26,28 +25,19 @@ export function buildWhatsAppUrl(config, template, variables = {}) {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
-/**
- * Default appointment booking URL.
- */
 export function getBookingUrl(config) {
   return buildWhatsAppUrl(config, config?.whatsapp?.bookingMessage);
 }
 
-/**
- * Service-specific inquiry URL.
- */
 export function getServiceUrl(config, serviceName) {
   return buildWhatsAppUrl(config, config?.whatsapp?.serviceMessage, {
     service: serviceName
   });
 }
 
-/**
- * Build a WhatsApp URL from the contact/appointment form fields.
- */
 export function getFormBookingUrl(config, formData) {
   const lines = [
-    `Hi ${config.clinicName}, I would like to request an appointment.`,
+    `Hi ${config.clinicName}, I would like to book an appointment. (via website)`,
     `Name: ${formData.name}`,
     `Phone: ${formData.phone}`,
     formData.service ? `Service: ${formData.service}` : null,

@@ -1,5 +1,7 @@
 import gsap from "gsap";
-import { prefersReducedMotion } from "../animations/reduced-motion.js";
+import { getMotionPreferences } from "../animations/reduced-motion.js";
+
+const SESSION_KEY = "clinic_preloader_seen";
 
 export function renderPreloader(config) {
   return `
@@ -12,44 +14,55 @@ export function renderPreloader(config) {
   `;
 }
 
-export function runPreloader(onComplete) {
+export function runPreloader(config, onComplete) {
   const preloader = document.getElementById("preloader");
   const bar = document.getElementById("preloader-bar");
+  const prefs = getMotionPreferences(config);
 
-  if (!preloader) {
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
+  } catch {
+    alreadySeen = false;
+  }
+
+  if (!preloader || alreadySeen || prefs.reducedMotion || prefs.liteMode || prefs.intensity === "off") {
+    preloader?.remove();
     onComplete?.();
     return;
   }
 
-  if (prefersReducedMotion()) {
+  try {
+    sessionStorage.setItem(SESSION_KEY, "1");
+  } catch {
+    // Ignore storage errors
+  }
+
+  // Hard 1.2s cap total
+  const maxTimeout = setTimeout(() => {
     preloader.remove();
     onComplete?.();
-    return;
-  }
+  }, 1200);
 
   const fontsReady = document.fonts?.ready || Promise.resolve();
-  const minDelay = new Promise((res) => setTimeout(res, 350));
+  const minWait = new Promise((r) => setTimeout(r, 250));
 
   if (bar) {
-    gsap.to(bar, { scaleX: 0.72, duration: 0.35, ease: "power2.out" });
+    gsap.to(bar, { scaleX: 0.75, duration: 0.25, ease: "power2.out" });
   }
 
-  Promise.all([fontsReady, minDelay]).then(() => {
-    const tl = gsap.timeline({
-      onComplete: () => {
-        preloader.remove();
-        onComplete?.();
-      }
-    });
-
-    if (bar) {
-      tl.to(bar, { scaleX: 1, duration: 0.25, ease: "power2.out" });
+  Promise.race([Promise.all([fontsReady, minWait]), new Promise((r) => setTimeout(r, 700))]).then(
+    () => {
+      gsap
+        .timeline({
+          onComplete: () => {
+            clearTimeout(maxTimeout);
+            preloader.remove();
+            onComplete?.();
+          }
+        })
+        .to(bar, { scaleX: 1, duration: 0.18, ease: "power2.out" })
+        .to(preloader, { yPercent: -100, opacity: 0, duration: 0.32, ease: "power3.inOut" });
     }
-    tl.to(preloader, {
-      yPercent: -100,
-      opacity: 0,
-      duration: 0.55,
-      ease: "power3.inOut"
-    });
-  });
+  );
 }

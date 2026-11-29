@@ -1,19 +1,19 @@
-import { getServiceUrl } from "../utils/whatsapp.js";
+import { getBookingUrl, getServiceUrl } from "../utils/whatsapp.js";
 
 export function renderPricing(config) {
   const plans = config.pricing || [];
+  const primaryLabel = config.cta?.primaryLabel || "Book on WhatsApp";
+
   return `
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header section-header--center">
           <span class="eyebrow">Transparent Care</span>
           <h2 class="section-title" data-split="words">Clear, Honest Pricing</h2>
-          <p class="section-subtitle" data-reveal="fade-up">
-            Illustrative starting packages. Exact treatment plans are shared after your exam.
-          </p>
+          <p class="section-subtitle">${config.pricingNote || "Final cost after consultation"}</p>
         </div>
 
-        <div class="pricing-grid" data-reveal-stagger="0.1">
+        <div class="pricing-grid" data-reveal-stagger="0.06">
           ${plans
             .map(
               (plan) => `
@@ -21,12 +21,12 @@ export function renderPricing(config) {
                   class="pricing-card ${plan.highlighted ? "pricing-card--highlighted" : ""}"
                   data-reveal="fade-up"
                 >
-                  ${plan.badge ? `<span class="pricing-card__badge">${plan.badge}</span>` : ""}
                   <div>
-                    <h3>${plan.name}</h3>
+                    ${plan.badge ? `<span class="pricing-card__badge">${plan.badge}</span>` : ""}
+                    <h3 style="margin-top: 8px;">${plan.name}</h3>
                     <div class="pricing-card__price">${plan.price}</div>
-                    <div class="pricing-card__period">${plan.period}</div>
-                    <p style="margin-top: 12px; color: var(--color-text-muted); font-size: 0.94rem;">
+                    <div style="font-size: 0.875rem; color: var(--ink-muted);">${plan.period}</div>
+                    <p style="margin-top: 10px; color: var(--ink-muted); font-size: 0.94rem;">
                       ${plan.description}
                     </p>
                   </div>
@@ -36,7 +36,7 @@ export function renderPricing(config) {
                       .map(
                         (feat) => `
                           <li>
-                            <svg class="pricing-card__check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <svg class="pricing-card__check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                               <path d="M20 6L9 17l-5-5"/>
                             </svg>
                             <span>${feat}</span>
@@ -47,18 +47,24 @@ export function renderPricing(config) {
                   </ul>
 
                   <a
-                    class="btn ${plan.highlighted ? "btn--primary" : "btn--secondary"} btn--full btn--shine"
+                    class="btn ${plan.highlighted ? "btn--primary" : "btn--secondary"} btn--full"
                     href="${getServiceUrl(config, plan.name)}"
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track="whatsapp_click"
+                    data-track-label="pricing_${plan.name}"
                   >
-                    ${plan.ctaLabel || "Book on WhatsApp"}
+                    ${primaryLabel}
                   </a>
                 </article>
               `
             )
             .join("")}
         </div>
+
+        <p class="section-soft-cta">
+          ${config.pricingNote || "Final cost after consultation"}. <a href="${getBookingUrl(config)}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="pricing_soft">Confirm your estimate on WhatsApp</a>.
+        </p>
       </div>
     </section>
   `;

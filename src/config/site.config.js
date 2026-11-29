@@ -3,224 +3,361 @@
  * SITE CONFIGURATION — SINGLE SOURCE OF TRUTH
  * ============================================================================
  * Edit ONLY this file and `/public/images/` to customize for any dental clinic.
+ * Run `npm run check` before building to validate required fields and images.
  * ============================================================================
  */
 
 const siteConfig = {
-  isDemo: false,
+  // --------------------------------------------------------------------------
+  // 1. DEMO / PRODUCTION MODE
+  // --------------------------------------------------------------------------
+  isDemo: true,
 
   // --------------------------------------------------------------------------
-  // 1. CLINIC & DOCTOR IDENTITY
+  // 2. CLINIC & DOCTOR IDENTITY
   // --------------------------------------------------------------------------
-  clinicName: "Smile Dental",
-  tagline: "Family-Friendly Dental Care",
+  clinicName: "Smile Dental Care",
+  tagline: "Comfort-Focused Family Dentistry in Kasaragod",
   doctorName: "Dr. Anjali Nair",
-  doctorQualifications: "Lead Dental Specialist • BDS, MDS",
+  doctorQualifications: "BDS, MDS — Prosthodontics & Implantology",
+  doctorCredentials: [
+    "BDS — Government Dental College",
+    "MDS — Prosthodontics & Implantology",
+    "12+ Years Clinical Practice"
+  ],
+  doctorLanguages: ["Malayalam", "English"],
   doctorBio:
-    "We deliver personalized dental treatments with modern technology and gentle care ensuring healthy confident smiles for every patient.",
+    "Dr. Anjali Nair combines gentle chairside care with digital diagnostics so every visit feels calm, clear, and unhurried.",
   doctorQuote:
     "Great dentistry starts with listening. When every step is clear and gentle, a healthy smile feels effortless.",
 
   // --------------------------------------------------------------------------
-  // 2. HERO COPY & FLOATING NAV
+  // 3. HERO & CTAS (max 8-10 words headline, includes city)
   // --------------------------------------------------------------------------
-  heroHeadline: "Gentle Care for a Brighter Smile",
+  heroHeadline: "Gentle dental care in Kasaragod",
+  heroHighlightWord: "Kasaragod",
+  heroRotatingWords: ["Confident", "Healthy", "Brighter"],
   heroSubheadline:
-    "Personalized, painless dental treatments in a calm modern clinic—combining digital precision with gentle chairside care.",
-  heroPreviewCard: {
-    text: "Restore natural healthy confident dental growth.",
-    rating: "4.9",
-    ratingLabel: "Rating"
+    "Comfort-focused checkups, root canal care, and family dentistry with clear pricing.",
+  cta: {
+    primaryLabel: "Book on WhatsApp",
+    secondaryLabel: "Call Now"
   },
-  heroServicePills: [
-    "Dental Checkup",
-    "Teeth Cleaning",
-    "Tooth Filling",
-    "Gum Treatment",
-    "Retainers"
-  ],
+  ml: {
+    heroSubheadline: "വേദന കുറഞ്ഞതും സുരക്ഷിതവുമായ ആധുനിക ദന്തചികിത്സ.",
+    ctaHint: "വാട്സാപ്പ് വഴി വേഗം ബുക്ക് ചെയ്യാം"
+  },
 
   // --------------------------------------------------------------------------
-  // 3. CONTACT, LOCATION & HOURS
+  // 4. LIMITED / INTRODUCTORY OFFER (hidden when enabled: false)
+  // --------------------------------------------------------------------------
+  offer: {
+    enabled: true,
+    badgeText: "New Patient Offer",
+    title: "Free first consultation",
+    description: "Includes oral checkup and a written treatment estimate."
+  },
+
+  // --------------------------------------------------------------------------
+  // 5. TRUST & REGISTRATION
+  // --------------------------------------------------------------------------
+  trust: {
+    registrationNumber: "KDC-14892",
+    councilName: "Kerala Dental Council",
+    licenseText: "Registered Dental Practice",
+    googleRating: 4.9,
+    googleReviewCount: 120,
+    googleReviewsUrl: "https://www.google.com/maps?q=Kasaragod,Kerala"
+  },
+
+  // --------------------------------------------------------------------------
+  // 6. CONTACT, LOCATION & HOURS
   // --------------------------------------------------------------------------
   phone: "+91 86064 11892",
   email: "care@smiledentalcare.example",
   address: "2nd Floor, City Centre Arcade, MG Road, Kasaragod, Kerala 671121",
   city: "Kasaragod",
-  workingHours: "Mon – Sat: 9:30 AM – 7:30 PM",
+  workingHours: "Mon – Sat: 9:30 AM – 7:30 PM | Sun: By Appointment",
+  contact: {
+    workingHours: "Mon – Sat: 9:30 AM – 7:30 PM",
+    parkingInfo: "Free two-wheeler & car parking behind City Centre Arcade.",
+    walkInPolicy: "Walk-ins welcome; WhatsApp booking avoids waiting.",
+    landmark: "Opposite New Bus Stand, MG Road, Kasaragod"
+  },
   googleMapsEmbedUrl:
     "https://www.google.com/maps?q=Kasaragod,Kerala&output=embed",
+  googleMapsDirectUrl:
+    "https://www.google.com/maps/search/?api=1&query=Kasaragod,Kerala",
+  map: {
+    lazyEmbed: true
+  },
+  geo: {
+    lat: 12.4996,
+    lng: 74.9869
+  },
   instagramUrl: "https://instagram.com/",
 
   // --------------------------------------------------------------------------
-  // 4. WHATSAPP BOOKING
+  // 7. WHATSAPP BOOKING
   // --------------------------------------------------------------------------
   whatsapp: {
     number: "918606411892",
-    bookingMessage: "Hi {clinicName}, I would like to book an appointment.",
+    bookingMessage:
+      "Hi {clinicName}, I would like to book an appointment. (via website)",
     serviceMessage:
-      "Hi {clinicName}, I would like to know more about {service}."
+      "Hi {clinicName}, I would like to know more about {service}. (via website)"
   },
 
   // --------------------------------------------------------------------------
-  // 5. THEME PALETTE
+  // 8. THEME PALETTE (WCAG AA compliant: primary used for text, never mint on white)
   // --------------------------------------------------------------------------
   theme: {
     primary: "#0B6E7D",
-    accent: "#0F8496",
+    accent: "#7FE0CF",
     background: "#FFFFFF",
-    surface: "#F3F6F8",
+    surface: "#F4F6F8",
     textDark: "#0B1218",
     textMuted: "#475569"
   },
 
   // --------------------------------------------------------------------------
-  // 6. SUB-HERO 4-STEP PROCESS BAR
-  // --------------------------------------------------------------------------
-  process: [
-    { step: "01", title: "Smile Assessment", description: "Calm chairside review of your goals and dental health." },
-    { step: "02", title: "Care Planning", description: "Digital X-rays and transparent treatment options." },
-    { step: "03", title: "Treatment Process", description: "Gentle, minimally invasive clinical procedures." },
-    { step: "04", title: "Dental Maintenance", description: "Simple aftercare and preventive check-ins." }
-  ],
-
-  // --------------------------------------------------------------------------
-  // 7. ABOUT KPIs
+  // 9. STATS
   // --------------------------------------------------------------------------
   stats: [
-    { value: 98, suffix: "%", label: "Satisfaction Rate" },
-    { value: 2, suffix: "k+", label: "Smiles Transformed" },
-    { value: 4.9, suffix: "*", decimals: 1, label: "Customer Rating" }
+    { value: 12, suffix: "+", label: "Years Experience" },
+    { value: 98, suffix: "%", label: "Patient Comfort Score" },
+    { value: 4.9, suffix: "★", decimals: 1, label: "Google Rating" },
+    { value: 40, suffix: "m", label: "Avg. Visit Time" }
   ],
 
   // --------------------------------------------------------------------------
-  // 8. FEATURE TREATMENT & METRICS
-  // --------------------------------------------------------------------------
-  featureTreatment: {
-    eyebrow: "Feature Treatment",
-    title: "Advanced Dental Care for a Healthier Smile",
-    subtitle:
-      "Join patients achieving healthier, brighter smiles through gentle clinical diagnostics and personalized care plans.",
-    doctorRating: "4.9",
-    doctorReviews: "45+ reviews",
-    doctorNote:
-      "Direct chairside & video consultations tailored to your comfort, schedule, and long-term oral health.",
-    visitsPerYear: "2",
-    avgTimeMins: "40",
-    progressPercent: 60
-  },
-
-  // --------------------------------------------------------------------------
-  // 9. WHY CHOOSE BENTO CARDS
-  // --------------------------------------------------------------------------
-  bento: {
-    title: "Why Choose Precision Dental?",
-    scanTitle: "Complete Oral Diagnostics",
-    rewardsBadge: "Rewards",
-    rewardsCount: "3.5K+ join the smiles",
-    rewardsText:
-      "Maintain your preventive care streak and unlock priority checkup slots and whitening care perks.",
-    chartMetric: "98%",
-    chartLabel: "Reliable Oral Health Diagnostics"
-  },
-
-  // --------------------------------------------------------------------------
-  // 10. SERVICES (for WhatsApp & Quick Booking)
+  // 10. SERVICES (6 cards)
   // --------------------------------------------------------------------------
   services: [
     {
       title: "Teeth Whitening",
-      description: "Sensitivity-safe clinical whitening for natural brightness.",
-      startingPrice: "From ₹4,500"
+      description:
+        "Enamel-safe in-clinic whitening designed for natural brightness with minimal sensitivity.",
+      icon: "whitening",
+      startingPrice: "Starting from Rs. 4,500"
     },
     {
       title: "Dental Implants",
-      description: "Digitally planned titanium implants built for natural bite strength.",
-      startingPrice: "From ₹22,000"
+      description:
+        "Digitally planned titanium implants built for natural bite comfort and durability.",
+      icon: "implant",
+      startingPrice: "Starting from Rs. 22,000"
     },
     {
-      title: "Root Canal",
-      description: "Single-sitting rotary endodontics with gentle local anesthesia.",
-      startingPrice: "From ₹3,500"
+      title: "Root Canal Care",
+      description:
+        "Single-sitting rotary endodontics with local anesthesia for calm tooth preservation.",
+      icon: "rootcanal",
+      startingPrice: "Starting from Rs. 3,500"
     },
     {
       title: "Braces & Aligners",
-      description: "Clear aligners and ceramic braces tailored to your smile.",
-      startingPrice: "From ₹28,000"
+      description:
+        "Clear aligners and ceramic braces tailored to gently align your bite.",
+      icon: "aligners",
+      startingPrice: "Starting from Rs. 28,000"
     },
     {
       title: "Smile Design",
-      description: "Custom veneers and bonding crafted to facial harmony.",
-      startingPrice: "From ₹8,000"
+      description:
+        "Conservative veneers and bonding crafted to match your facial proportions.",
+      icon: "smile",
+      startingPrice: "Starting from Rs. 8,000"
     },
     {
       title: "Kids Dentistry",
-      description: "Unhurried, friendly preventive care for growing smiles.",
-      startingPrice: "From ₹600"
+      description:
+        "Unhurried checkups, fluoride care, and sealants for growing smiles.",
+      icon: "kids",
+      startingPrice: "Starting from Rs. 600"
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 11. TESTIMONIALS (Word-Contrast Reveal Carousel)
+  // 11. WHY CHOOSE US
+  // --------------------------------------------------------------------------
+  whyUs: [
+    {
+      title: "Class-B Sterilization",
+      description:
+        "Autoclave-sterilized, individually pouched instruments for every patient."
+    },
+    {
+      title: "Comfort-First Anesthesia",
+      description:
+        "Topical numbing gel before local anesthesia keeps visits calm and gentle."
+    },
+    {
+      title: "Upfront Written Estimates",
+      description:
+        "Review digital X-rays and clear fee options before any treatment starts."
+    },
+    {
+      title: "Modern Digital Diagnostics",
+      description:
+        "Low-dose digital X-rays and intraoral views explained in plain language."
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 12. BEFORE / AFTER
+  // --------------------------------------------------------------------------
+  beforeAfter: {
+    eyebrow: "Clinical Results",
+    title: "Conservative Smile Restoration",
+    subtitle:
+      "Drag the handle or use arrow keys to compare before and after treatment.",
+    beforeLabel: "Before",
+    afterLabel: "After",
+    caption: "Results vary. Photos shared with patient consent."
+  },
+
+  // --------------------------------------------------------------------------
+  // 13. TREATMENT PROCESS (4 steps)
+  // --------------------------------------------------------------------------
+  process: [
+    {
+      step: "01",
+      title: "Consult",
+      description: "Share your concerns in an unhurried chairside conversation."
+    },
+    {
+      step: "02",
+      title: "Diagnosis",
+      description: "Low-dose digital X-rays show what is needed clearly on screen."
+    },
+    {
+      step: "03",
+      title: "Treatment",
+      description: "Gentle, modern care with comfort-focused numbing protocols."
+    },
+    {
+      step: "04",
+      title: "Follow-up",
+      description: "Clear aftercare steps and WhatsApp check-ins as you heal."
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 14. PRICING
+  // --------------------------------------------------------------------------
+  pricingNote: "Final cost after consultation",
+  pricing: [
+    {
+      name: "Preventive Checkup",
+      price: "Starting from Rs. 500",
+      period: "per visit",
+      description: "Routine oral exam, scaling, and preventive hygiene plan.",
+      features: [
+        "Comprehensive oral exam",
+        "Ultrasonic scaling & polish",
+        "Digital X-ray if indicated",
+        "Written care plan"
+      ],
+      highlighted: false
+    },
+    {
+      name: "Smile Brightening Pack",
+      price: "Starting from Rs. 4,500",
+      period: "complete session",
+      description: "Scaling and sensitivity-safe in-clinic whitening.",
+      features: [
+        "Full stain & tartar removal",
+        "In-clinic whitening session",
+        "Desensitizing enamel gel",
+        "Aftercare guide"
+      ],
+      highlighted: true,
+      badge: "Popular"
+    },
+    {
+      name: "Restorative Care",
+      price: "Starting from Rs. 3,500",
+      period: "per tooth",
+      description: "Rotary root canal care and tooth-colored fillings.",
+      features: [
+        "Digital apex-located RCT",
+        "Composite tooth filling",
+        "Comfort-focused numbing",
+        "Follow-up check included"
+      ],
+      highlighted: false
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 15. TESTIMONIALS (source: "Google" | "Practo" | "Sample")
   // --------------------------------------------------------------------------
   testimonials: [
     {
       name: "Meera Krishnan",
-      role: "Root Canal Patient",
+      treatment: "Root Canal Care",
+      source: "Sample",
+      rating: 5,
       quote:
-        "We experienced personalized dental treatment with modern technology and gentle care ensuring a healthy confident smile from day one."
+        "Dr. Anjali explained every step calmly before starting. The visit was much gentler than I expected."
     },
     {
       name: "Faisal Rahman",
-      role: "Whitening & Checkup",
+      treatment: "Teeth Whitening",
+      source: "Sample",
+      rating: 5,
       quote:
-        "Spotless clinic, zero waiting time, and clear digital scans before we started. Every visit feels calm and transparent."
+        "Clean clinic, punctual slot, and clear pricing shared upfront before treatment."
     },
     {
       name: "Lakshmi Menon",
-      role: "Pediatric Visit",
+      treatment: "Kids Dentistry",
+      source: "Sample",
+      rating: 5,
       quote:
-        "My son actually looks forward to his 6-month checkup now. The care team is warm, patient, and gentle."
+        "My child felt completely comfortable during his checkup. Warm and patient care."
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 12. OUR INSIGHTS (3-Card Editorial Grid)
+  // 16. FAQs
   // --------------------------------------------------------------------------
-  insightsHeadline:
-    "Advanced Dental Care Ensures Precision Comfort And Long Lasting Healthy Smiles.",
-  insights: [
+  faqs: [
     {
-      tag: "Dental Health",
-      author: "Dr. Anjali Nair",
-      readTime: "5 Min read",
-      date: "Clinic Guide",
-      title: "Professional Cleaning vs. Regular Brushing",
-      summary:
-        "Why ultrasonic scaling every six months reaches plaque below the gumline that daily brushing leaves behind."
+      question: "Is it painful?",
+      answer:
+        "We apply topical numbing gel before gentle local anesthesia so you feel only light pressure during procedures."
     },
     {
-      tag: "Dental Health",
-      author: "Dr. Anjali Nair",
-      readTime: "4 Min read",
-      date: "Care Tips",
-      title: "Important signs that indicate it's time to visit dentist",
-      summary:
-        "From subtle cold sensitivity to bleeding gums—early checks keep treatments fast, simple, and conservative."
+      question: "How much does it cost?",
+      answer:
+        "Routine checkups start from Rs. 500. After your exam, we share a clear written estimate before any treatment begins."
     },
     {
-      tag: "Dental Health",
-      author: "Dr. Anjali Nair",
-      readTime: "6 Min read",
-      date: "Modern Care",
-      title: "How Digital 3D Scans Make Root Canals Calm & Predictable",
-      summary:
-        "Seeing exact root anatomy on screen before treatment eliminates guesswork and shortens chairside time."
+      question: "Do you offer EMI or phased payments?",
+      answer:
+        "Yes, phased payment options are available for aligners, implants, and multi-visit care—ask during your consultation."
+    },
+    {
+      question: "Is sterilization done between patients?",
+      answer:
+        "Yes. All reusable instruments undergo ultrasonic cleaning, individual pouching, and Class-B autoclave sterilization."
+    },
+    {
+      question: "Are kids welcome?",
+      answer:
+        "Yes, we welcome children of all ages for gentle introductory checkups, fluoride care, and cavity prevention."
+    },
+    {
+      question: "Do I need an appointment or are walk-ins okay?",
+      answer:
+        "Walk-ins are welcome during clinic hours, though booking on WhatsApp ensures zero waiting time."
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 13. IMAGES (paths relative to /public/images)
+  // 17. IMAGES (paths relative to /public)
   // --------------------------------------------------------------------------
   images: {
     hero: "/images/hero-closeup.webp",
@@ -233,23 +370,31 @@ const siteConfig = {
   },
 
   // --------------------------------------------------------------------------
-  // 14. SEO & METADATA
+  // 18. SEO, ANALYTICS & DISCLAIMER
   // --------------------------------------------------------------------------
   seo: {
-    title: "Smile Dental | Gentle Modern Dentistry in Kasaragod",
+    title: "Smile Dental Care | Gentle Modern Dentistry in Kasaragod",
     description:
-      "Visit Dr. Anjali Nair at Smile Dental, Kasaragod for gentle checkups, painless root canals, implants, aligners, and modern preventive care.",
+      "Visit Dr. Anjali Nair at Smile Dental Care, Kasaragod for comfort-focused checkups, root canal care, dental implants, and family dentistry.",
     ogImage: "/images/hero-closeup.webp",
     canonicalUrl: "https://smiledentalcare.example/"
   },
+  analytics: {
+    plausibleDomain: "",
+    gaMeasurementId: ""
+  },
+  disclaimer:
+    "Clinical outcomes vary by individual. All treatments are planned after an in-clinic examination.",
 
   // --------------------------------------------------------------------------
-  // 15. ANIMATION TOGGLES
+  // 19. ANIMATION TOGGLES
   // --------------------------------------------------------------------------
   animation: {
     enableBlur: true,
     enableSmoothScroll: true,
-    liteMode: "auto"
+    enable3D: true,
+    liteMode: "auto",
+    intensity: "subtle" // "full" | "subtle" | "off"
   }
 };
 

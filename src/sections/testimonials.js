@@ -1,81 +1,90 @@
+import { initCarousel } from "../components/carousel.js";
+import { getMotionPreferences } from "../animations/reduced-motion.js";
+import { getBookingUrl } from "../utils/whatsapp.js";
+
 export function renderTestimonials(config) {
   const items = config.testimonials || [];
-  const first = items[0] || {};
-  const second = items[1] || first;
+  const trust = config.trust || {};
 
   return `
-    <section class="section" id="testimonials" aria-label="Patient testimonials">
-      <div class="container testimonial-showcase">
-        <div class="testimonial-showcase__left">
-          <span class="feature-eyebrow">Testimonial</span>
-          <div class="testimonial-showcase__avatar">
-            <img
-              id="testi-avatar"
-              src="${config.images.doctor}"
-              alt="${first.name || "Patient"}"
-              width="140"
-              height="140"
-              loading="lazy"
-            />
-          </div>
-          <div class="testimonial-showcase__author" id="testi-name">${first.name || ""}</div>
-          <div class="testimonial-showcase__role" id="testi-role">${first.role || ""}</div>
+    <section class="section section--surface" id="testimonials">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Patient Feedback</span>
+          <h2 class="section-title" data-split="words">Trusted Across ${config.city}</h2>
+          ${
+            trust.googleReviewsUrl
+              ? `<p class="section-subtitle">
+                  <a href="${trust.googleReviewsUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 700; text-decoration: underline;">
+                    Read all reviews on Google
+                  </a>
+                </p>`
+              : ""
+          }
         </div>
 
-        <div class="testimonial-showcase__center">
-          <span class="testimonial-showcase__quote-mark" aria-hidden="true">“”</span>
-          <blockquote
-            class="testimonial-showcase__quote"
-            id="testi-quote"
-            data-word-reveal
-          >
-            ${first.quote || ""}
-          </blockquote>
+        <div class="carousel" id="testimonials-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Patient testimonials">
+          <div class="carousel__viewport" aria-live="off">
+            <div class="carousel__track">
+              ${items
+                .map(
+                  (item) => `
+                    <article class="testimonial-slide">
+                      <div>
+                        <span style="color: #b45309;" aria-label="${item.rating} out of 5 stars">
+                          ${"★".repeat(item.rating || 5)}
+                        </span>
+                        ${
+                          item.source === "Sample"
+                            ? `<span class="testimonial-slide__source">Sample review</span>`
+                            : item.source
+                              ? `<span class="testimonial-slide__source">${item.source}</span>`
+                              : ""
+                        }
+                      </div>
+                      <p class="testimonial-slide__quote">“${item.quote}”</p>
+                      <div class="testimonial-slide__meta">
+                        <strong>${item.name}</strong>
+                        <span style="color: var(--ink-muted);">${item.treatment}</span>
+                      </div>
+                    </article>
+                  `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous review">←</button>
+            <button class="carousel__btn" type="button" data-carousel-toggle aria-pressed="false" aria-label="Pause or play reviews">Pause</button>
+            <div class="carousel__dots" role="tablist" aria-label="Select review">
+              ${items
+                .map(
+                  (_, i) => `
+                    <button
+                      class="carousel__dot"
+                      type="button"
+                      role="tab"
+                      aria-label="Review ${i + 1}"
+                      aria-selected="${i === 0 ? "true" : "false"}"
+                    ></button>
+                  `
+                )
+                .join("")}
+            </div>
+            <button class="carousel__btn" type="button" data-carousel-next aria-label="Next review">→</button>
+          </div>
         </div>
 
-        <div class="testimonial-showcase__right">
-          <div class="testimonial-showcase__next-preview">
-            <img
-              id="testi-next-avatar"
-              src="${config.images.patient}"
-              alt="${second.name || "Next patient"}"
-              width="120"
-              height="120"
-              loading="lazy"
-            />
-          </div>
-          <div class="bento-arrows">
-            <button class="circle-arrow" type="button" id="testi-prev" aria-label="Previous testimonial">←</button>
-            <button class="circle-arrow circle-arrow--active" type="button" id="testi-next" aria-label="Next testimonial">→</button>
-          </div>
-        </div>
+        <p class="section-soft-cta">
+          Have a question before visiting? <a href="${getBookingUrl(config)}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="reviews_soft">Message us on WhatsApp</a>.
+        </p>
       </div>
     </section>
   `;
 }
 
 export function initTestimonials(config) {
-  const items = config?.testimonials || [];
-  if (items.length <= 1) return;
-
-  const quoteEl = document.getElementById("testi-quote");
-  const nameEl = document.getElementById("testi-name");
-  const roleEl = document.getElementById("testi-role");
-  const prevBtn = document.getElementById("testi-prev");
-  const nextBtn = document.getElementById("testi-next");
-
-  let index = 0;
-
-  function show(nextIdx) {
-    index = (nextIdx + items.length) % items.length;
-    const item = items[index];
-    if (quoteEl) {
-      quoteEl.innerHTML = item.quote;
-    }
-    if (nameEl) nameEl.textContent = item.name;
-    if (roleEl) roleEl.textContent = item.role;
-  }
-
-  prevBtn?.addEventListener("click", () => show(index - 1));
-  nextBtn?.addEventListener("click", () => show(index + 1));
+  const prefs = getMotionPreferences(config);
+  return initCarousel("#testimonials-carousel", { reducedMotion: prefs.reducedMotion });
 }

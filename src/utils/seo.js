@@ -1,5 +1,5 @@
 /**
- * Injects SEO metadata, Open Graph tags, robots directive, canonical link,
+ * Injects SEO metadata, Open Graph & Twitter tags, robots directive, canonical link,
  * and JSON-LD Dentist LocalBusiness schema from site.config.js.
  */
 
@@ -25,9 +25,69 @@ function upsertLink(rel, href) {
   el.setAttribute("href", href);
 }
 
+export function buildDentistSchema(config) {
+  const {
+    seo = {},
+    clinicName,
+    phone,
+    email,
+    address,
+    city,
+    workingHours,
+    geo,
+    instagramUrl,
+    trust
+  } = config;
+
+  const sameAs = [instagramUrl, trust?.googleReviewsUrl].filter(
+    (u) => typeof u === "string" && u.startsWith("http")
+  );
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    name: clinicName,
+    description: seo.description,
+    url: seo.canonicalUrl,
+    image: seo.ogImage,
+    telephone: phone,
+    email,
+    openingHours: workingHours,
+    priceRange: "Rs. 500+",
+    medicalSpecialty: "Dentistry",
+    areaServed: city,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: address,
+      addressLocality: city
+    }
+  };
+
+  if (geo?.lat && geo?.lng) {
+    schema.geo = {
+      "@type": "GeoCoordinates",
+      latitude: geo.lat,
+      longitude: geo.lng
+    };
+  }
+
+  if (sameAs.length) {
+    schema.sameAs = sameAs;
+  }
+
+  if (trust?.googleRating > 0 && trust?.googleReviewCount > 0) {
+    schema.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: trust.googleRating,
+      reviewCount: trust.googleReviewCount
+    };
+  }
+
+  return schema;
+}
+
 export function injectSeo(config) {
-  const { seo = {}, isDemo, clinicName, phone, email, address, city, workingHours } =
-    config;
+  const { seo = {}, isDemo, clinicName } = config;
 
   if (seo.title) {
     document.title = seo.title;
@@ -47,6 +107,7 @@ export function injectSeo(config) {
   upsertMeta("name", "twitter:card", "summary_large_image");
   upsertMeta("name", "twitter:title", seo.title || clinicName);
   upsertMeta("name", "twitter:description", seo.description);
+  upsertMeta("name", "twitter:image", seo.ogImage);
 
   // Canonical
   upsertLink("canonical", seo.canonicalUrl);
@@ -55,29 +116,9 @@ export function injectSeo(config) {
   const existingLd = document.getElementById("clinic-jsonld");
   if (existingLd) existingLd.remove();
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Dentist",
-    name: clinicName,
-    description: seo.description,
-    url: seo.canonicalUrl,
-    image: seo.ogImage,
-    telephone: phone,
-    email,
-    openingHours: workingHours,
-    priceRange: "₹₹",
-    medicalSpecialty: "Dentistry",
-    areaServed: city,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address,
-      addressLocality: city
-    }
-  };
-
   const script = document.createElement("script");
   script.id = "clinic-jsonld";
   script.type = "application/ld+json";
-  script.textContent = JSON.stringify(schema);
+  script.textContent = JSON.stringify(buildDentistSchema(config));
   document.head.appendChild(script);
 }

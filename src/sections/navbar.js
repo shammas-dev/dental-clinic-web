@@ -1,19 +1,23 @@
 import { getBookingUrl } from "../utils/whatsapp.js";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#top", active: true },
-  { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Testimonial", href: "#testimonials" },
-  { label: "Insights", href: "#insights" },
+  { label: "Why Us", href: "#why-us" },
+  { label: "Doctor", href: "#doctor" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Reviews", href: "#testimonials" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" }
 ];
 
 export function renderNavbar(config) {
   const bookingUrl = getBookingUrl(config);
+  const primaryLabel = config.cta?.primaryLabel || "Book on WhatsApp";
+  const secondaryLabel = config.cta?.secondaryLabel || "Call Now";
+  const telHref = `tel:${config.phone.replace(/\s+/g, "")}`;
+
   const pillsHtml = NAV_LINKS.map(
-    (item) =>
-      `<a class="nav-pill ${item.active ? "nav-pill--active" : ""}" href="${item.href}">${item.label}</a>`
+    (item) => `<a class="nav-pill" href="${item.href}">${item.label}</a>`
   ).join("");
 
   const mobileLinksHtml = NAV_LINKS.map(
@@ -35,19 +39,18 @@ export function renderNavbar(config) {
         </nav>
 
         <div class="dentora-nav__actions">
-          <a
-            class="dentora-nav__call"
-            href="tel:${config.phone.replace(/\s+/g, "")}"
-          >
-            Call Us
+          <a class="dentora-nav__call" href="${telHref}" data-track="call_click" data-track-label="navbar">
+            ${secondaryLabel}
           </a>
           <a
             class="dentora-nav__cta"
             href="${bookingUrl}"
             target="_blank"
             rel="noopener noreferrer"
+            data-track="whatsapp_click"
+            data-track-label="navbar"
           >
-            Book Appointment
+            ${primaryLabel}
           </a>
 
           <button
@@ -66,17 +69,24 @@ export function renderNavbar(config) {
       </div>
     </header>
 
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <ul class="mobile-menu__list">
-        ${mobileLinksHtml}
-      </ul>
-      <a
-        class="btn btn--primary btn--full"
-        href="${bookingUrl}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Book Appointment on WhatsApp
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <a
+          class="btn btn--primary btn--full"
+          href="${bookingUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp_click"
+          data-track-label="mobile_menu_top"
+        >
+          ${primaryLabel}
+        </a>
+        <ul class="mobile-menu__list">
+          ${mobileLinksHtml}
+        </ul>
+      </div>
+      <a class="btn btn--secondary btn--full" href="${telHref}" data-track="call_click" data-track-label="mobile_menu">
+        ${secondaryLabel}: ${config.phone}
       </a>
     </div>
   `;
@@ -87,15 +97,12 @@ export function initNavbar() {
   const menu = document.getElementById("mobile-menu");
   const navLinks = Array.from(document.querySelectorAll(".dentora-nav__pills .nav-pill"));
 
-  // Sticky scrolled state
   const onScroll = () => {
-    const scrolled = window.scrollY > 56;
-    document.body.classList.toggle("is-scrolled", scrolled);
+    document.body.classList.toggle("is-scrolled", window.scrollY > 48);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Lightweight scroll-spy for active nav pill
   const sections = navLinks
     .map((link) => {
       const id = link.getAttribute("href")?.slice(1);
@@ -108,9 +115,15 @@ export function initNavbar() {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          navLinks.forEach((l) => l.classList.remove("nav-pill--active"));
+          navLinks.forEach((l) => {
+            l.classList.remove("nav-pill--active");
+            l.removeAttribute("aria-current");
+          });
           const match = sections.find((s) => s.el === entry.target);
-          match?.link.classList.add("nav-pill--active");
+          if (match) {
+            match.link.classList.add("nav-pill--active");
+            match.link.setAttribute("aria-current", "page");
+          }
         });
       },
       { rootMargin: "-35% 0px -55% 0px" }
@@ -126,6 +139,11 @@ export function initNavbar() {
     menu.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      menu.querySelector("a, button")?.focus();
+    } else {
+      toggle.focus();
+    }
   }
 
   toggle.addEventListener("click", () => {
@@ -137,7 +155,26 @@ export function initNavbar() {
     link.addEventListener("click", () => setOpen(false));
   });
 
+  // Focus trap + Escape close
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setOpen(false);
+    const isOpen = menu.classList.contains("is-open");
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      setOpen(false);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = Array.from(menu.querySelectorAll("a, button"));
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        toggle.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 }

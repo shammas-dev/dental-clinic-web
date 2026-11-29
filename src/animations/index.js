@@ -11,10 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 let activeCleanup = null;
 
-/**
- * Initialize Lenis smooth scroll + GSAP ScrollTrigger + all page animations.
- * Cleans up previous instances automatically if re-initialized.
- */
 export function initAnimations(config, context = {}) {
   if (activeCleanup) {
     activeCleanup();
@@ -36,13 +32,10 @@ export function initAnimations(config, context = {}) {
     });
 
     lenis.on("scroll", ScrollTrigger.update);
-    tickerFn = (time) => {
-      lenis.raf(time * 1000);
-    };
+    tickerFn = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    // Smoothly scroll anchor links via Lenis with sticky-navbar offset
     const onAnchorClick = (e) => {
       const link = e.target.closest?.('a[href^="#"]');
       if (!link) return;
@@ -51,7 +44,7 @@ export function initAnimations(config, context = {}) {
       const target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -88, duration: 0.9 });
+      lenis.scrollTo(target, { offset: -88, duration: 0.8 });
     };
     document.addEventListener("click", onAnchorClick);
     anchorCleanup = () => document.removeEventListener("click", onAnchorClick);
@@ -61,7 +54,6 @@ export function initAnimations(config, context = {}) {
   const cleanupReveals = setupReveals(prefs);
   const cleanupScrollEffects = setupScrollEffects(prefs, context);
 
-  // Refresh ScrollTrigger after fonts, images, and debounced resize
   let resizeTimer = null;
   const onResize = () => {
     clearTimeout(resizeTimer);
@@ -84,7 +76,6 @@ export function initAnimations(config, context = {}) {
     window.removeEventListener("resize", onResize);
     window.removeEventListener("orientationchange", onResize);
     clearTimeout(resizeTimer);
-
     if (anchorCleanup) anchorCleanup();
     if (tickerFn) gsap.ticker.remove(tickerFn);
     if (lenis) lenis.destroy();

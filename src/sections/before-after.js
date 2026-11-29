@@ -8,27 +8,29 @@ export function renderBeforeAfter(config) {
         <div class="section-header section-header--center">
           <span class="eyebrow">${ba.eyebrow || "Results"}</span>
           <h2 class="section-title" data-split="words">${ba.title || "Before & After"}</h2>
-          <p class="section-subtitle" data-reveal="fade-up">${ba.subtitle || ""}</p>
+          <p class="section-subtitle">${ba.subtitle || ""}</p>
         </div>
 
-        <div class="compare-wrap" data-reveal="clip-reveal">
+        <div class="compare-wrap" data-reveal="fade-up">
           <div class="compare-slider" id="compare-slider">
             <img
               class="compare-slider__img"
               src="${config.images.after}"
               alt="${ba.afterLabel || "After"} dental treatment result"
-              width="1200"
-              height="750"
+              width="1000"
+              height="625"
               loading="lazy"
+              decoding="async"
             />
             <div class="compare-slider__before">
               <img
                 class="compare-slider__img"
                 src="${config.images.before}"
                 alt="${ba.beforeLabel || "Before"} dental treatment view"
-                width="1200"
-                height="750"
+                width="1000"
+                height="625"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <span class="compare-slider__label compare-slider__label--before">${ba.beforeLabel || "Before"}</span>
@@ -43,12 +45,12 @@ export function renderBeforeAfter(config) {
               aria-valuemax="95"
               aria-valuenow="50"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/>
               </svg>
             </button>
           </div>
-          ${ba.caption ? `<p class="compare-caption">${ba.caption}</p>` : ""}
+          <p class="compare-caption">${ba.caption || "Results vary. Photos shared with patient consent."}</p>
         </div>
       </div>
     </section>

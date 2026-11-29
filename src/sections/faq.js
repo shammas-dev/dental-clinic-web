@@ -1,4 +1,5 @@
 import { initAccordion } from "../components/accordion.js";
+import { getBookingUrl } from "../utils/whatsapp.js";
 
 export function renderFaq(config) {
   const faqs = config.faqs || [];
@@ -23,9 +24,7 @@ export function renderFaq(config) {
                       aria-controls="faq-panel-${idx}"
                     >
                       <span>${item.question}</span>
-                      <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14"/>
-                      </svg>
+                      <span aria-hidden="true">+</span>
                     </button>
                   </h3>
                   <div class="faq-item__panel" id="faq-panel-${idx}">
@@ -38,6 +37,10 @@ export function renderFaq(config) {
             )
             .join("")}
         </div>
+
+        <p class="section-soft-cta">
+          Still have questions? <a href="${getBookingUrl(config)}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="faq_soft">Chat with our team on WhatsApp</a>.
+        </p>
       </div>
     </section>
   `;
